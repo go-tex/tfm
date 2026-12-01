@@ -465,6 +465,18 @@ func TestSyntheticScaleBounds(t *testing.T) {
 	if _, err := f.ScaleMag(32768); err != nil { // 10pt * 32.768 = 327.68pt
 		t.Errorf("ScaleMag(32768): %v", err)
 	}
+	for _, hand := range []*Font{
+		{DesignSize: 10 * Unity},
+		{DesignSize: 10 * Unity, width: []Fix{0}, height: []Fix{0}, depth: []Fix{0}},
+		{DesignSize: 10 * Unity, width: []Fix{0}, height: []Fix{0}, italic: []Fix{0}},
+	} {
+		if _, err := hand.ScaleDesign(); err == nil || !strings.Contains(err.Error(), "no dimension tables") {
+			t.Errorf("hand-built font: %v", err)
+		}
+	}
+	if (&Font{BC: 0, EC: 255}).Exists(0) {
+		t.Error("a zero Font has no characters")
+	}
 	huge := &Font{DesignSize: MaxAtSize - 1}
 	if _, err := huge.ScaleMag(32768); err == nil || !strings.Contains(err.Error(), "overflows") {
 		t.Errorf("ScaleMag overflow: %v", err)
