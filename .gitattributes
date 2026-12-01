@@ -1,0 +1,4 @@
+* text=auto eol=lf
+*.tfm binary
+*.go text eol=lf
+*.oracle text eol=lf
