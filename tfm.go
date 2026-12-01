@@ -424,9 +424,8 @@ func (f *Font) kernIndex(c, next int) (int, bool) {
 	}
 	for {
 		s := f.lig[i]
-		if s.SkipByte > 128 {
-			return 0, false
-		}
+		// A jump step (skip byte above 128) is never a kern and has skip >= 128,
+		// so it ends the search through the two tests below.
 		if int(s.NextChar) == next {
 			if s.IsKern() {
 				return s.KernIndex(), true
