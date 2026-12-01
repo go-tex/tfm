@@ -27,10 +27,10 @@ k, ok := s.Kern('A', 'V')          // scaled kern of a pair
 ## Correctness
 
 The scaling is `store_scaled` of tex.web (§571-§572, alpha/beta, slant not
-scaled). The oracle is TeX itself: `testdata/tectonic-0.17.0.oracle` holds 4096
+scaled). The oracle is TeX itself: `testdata/tectonic-0.17.0.oracle` holds 7816
 values printed by tectonic 0.17.0 (`\showthe\fontdimen`, `\wd`, `\fontcharht`,
-`\fontchardp`, `\fontcharic`, kern pairs) for cmsy10 (7, 10, 12pt), cmsy7, cmsy5,
-cmex10 (10, 12pt), cmmi10 and cmr10; every one is equal to ours, to the sp.
+`\fontchardp`, `\fontcharic`, kern pairs) for cmsy10 (7 to 2047pt), cmsy7, cmsy5,
+cmex10 (10 to 2047pt), cmmi10 and cmr10; every one is equal to ours, to the sp.
 `go test -run TestOracle -update-oracle` regenerates it (needs `tectonic`).
 Deleting one of the divisions in `storeScaled` makes 938 values differ.
 

@@ -65,10 +65,6 @@ func TestMalformedFilesAreRefused(t *testing.T) {
 		"np negative":        patch(good, map[int]byte{22: 0x80}),
 		"negative design":    patch(good, map[int]byte{28: 0x80}),
 		"design < 1pt":       patch(good, map[int]byte{28: 0, 29: 0, 30: 0x0f, 31: 0xff}),
-		"width[0] != 0":      patch(good, map[int]byte{widthBase + 3: 1}),
-		"height[0] != 0":     patch(good, map[int]byte{heightBase + 3: 1}),
-		"depth[0] != 0":      patch(good, map[int]byte{depthBase + 3: 1}),
-		"italic[0] != 0":     patch(good, map[int]byte{italicBase + 3: 1}),
 		"fix_word >= 16":     patch(good, map[int]byte{widthBase + 4: 7}),
 		"width index":        patch(good, map[int]byte{charBase: byte(nw)}),
 		"height index":       patch(good, map[int]byte{charBase + 1: byte(nh << 4)}),
@@ -164,8 +160,8 @@ func allocBytes(fn func()) uint64 {
 }
 
 // A header that claims the largest lengths a TFM can state, on a few bytes,
-// is refused without allocating what it claims. Run under GOMEMLIMIT in CI
-// (see TestBombUnderMemoryLimit's note).
+// is refused without allocating what it claims; the test asserts the bytes
+// allocated, so it holds under any memory limit.
 func TestBombIsRefused(t *testing.T) {
 	// lf = 32767 words, every count at its maximum, 24 bytes of file.
 	bomb := make([]byte, 24)

@@ -51,6 +51,9 @@ func (f *Font) Scale(at Sp) (*Sized, error) {
 	scale(s.depth, f.depth)
 	scale(s.italic, f.italic)
 	scale(s.kern, f.kern)
+	if s.width[0] != 0 || s.height[0] != 0 || s.depth[0] != 0 || s.italic[0] != 0 {
+		return nil, bad("width[0], height[0], depth[0] and italic[0] must scale to zero")
+	}
 	for i, x := range f.param {
 		if i == 0 {
 			// The slant is a pure number (tex.web §575): its fix_word

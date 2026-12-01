@@ -219,7 +219,26 @@ func TestSyntheticDesignAndFixWords(t *testing.T) {
 	} {
 		s = baseSpec()
 		mod(&s)
-		expectErr(t, name, s.build(), "must be zero")
+		f := expectOK(t, name, s.build()) // parses, as in tftopl (a warning)
+		if f == nil {
+			continue
+		}
+		// TeX tests the scaled value: 1 fix_word unit at 10pt scales to 0 sp.
+		if _, err := f.Scale(10 * Unity); err != nil {
+			t.Errorf("%s = 1 scales to zero at 10pt: %v", name, err)
+		}
+		big := map[string]func(*spec){
+			"width[0]":  func(s *spec) { s.widths[0] = 1 << 20 },
+			"height[0]": func(s *spec) { s.heights[0] = 1 << 20 },
+			"depth[0]":  func(s *spec) { s.depths[0] = 1 << 20 },
+			"italic[0]": func(s *spec) { s.italics[0] = 1 << 20 },
+		}
+		s = baseSpec()
+		big[name](&s)
+		g := expectOK(t, name, s.build())
+		if _, err := g.Scale(10 * Unity); err == nil || !strings.Contains(err.Error(), "scale to zero") {
+			t.Errorf("%s = 1.0: %v", name, err)
+		}
 	}
 
 	// Parameters: the slant may be any number, the others are range-checked.

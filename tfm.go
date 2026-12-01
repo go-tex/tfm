@@ -152,7 +152,8 @@ func Parse(data []byte) (*Font, error) {
 	if nw == 0 || nh == 0 || nd == 0 || ni == 0 {
 		return nil, bad("incomplete subfiles for character dimensions")
 	}
-	if ne > 256 {
+	if ne > 256 { // stricter than TeX (tftopl.web's limit): such a file is refused
+
 		return nil, bad("%d extensible recipes", ne)
 	}
 	nc := ec - bc + 1
@@ -224,9 +225,8 @@ func Parse(data []byte) (*Font, error) {
 		return nil, err
 	}
 	p += 4 * ni
-	if f.width[0] != 0 || f.height[0] != 0 || f.depth[0] != 0 || f.italic[0] != 0 {
-		return nil, bad("width[0], height[0], depth[0] and italic[0] must be zero")
-	}
+	// width[0], height[0], depth[0] and italic[0] must scale to zero; TeX
+	// tests the scaled values, so Scale does (tftopl only warns).
 	ligB := data[p : p+4*nl]
 	p += 4 * nl
 	if f.kern, err = take(nk, data[p:], "kern", true); err != nil {
@@ -347,7 +347,7 @@ func Parse(data []byte) (*Font, error) {
 // Exists reports whether character c is in the font: between BC and EC with
 // a nonzero width index (tftopl.web §"nonexistent").
 func (f *Font) Exists(c int) bool {
-	return c >= f.BC && c <= f.EC && f.chars[c-f.BC].wi != 0
+	return c >= f.BC && c <= f.EC && c-f.BC < len(f.chars) && f.chars[c-f.BC].wi != 0
 }
 
 // CharMetrics are the four dimensions of a character, in Fix units.

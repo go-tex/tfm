@@ -29,10 +29,10 @@ type oracleFont struct {
 }
 
 var oracleFonts = []oracleFont{
-	{"cmsy10", []int{7, 10, 12}, "all"},
+	{"cmsy10", []int{7, 10, 12, 127, 128, 200, 1000, 2047}, "all"}, // 128pt+ takes TeX's halving path
 	{"cmsy7", []int{0}, "all"},
 	{"cmsy5", []int{0}, "all"},
-	{"cmex10", []int{10, 12}, "all"},
+	{"cmex10", []int{10, 12, 300, 2047}, "all"},
 	{"cmmi10", []int{10, 5}, "every7"},
 	{"cmr10", []int{10, 17}, "every7"},
 }
