@@ -153,7 +153,6 @@ func Parse(data []byte) (*Font, error) {
 		return nil, bad("incomplete subfiles for character dimensions")
 	}
 	if ne > 256 { // stricter than TeX (tftopl.web's limit): such a file is refused
-
 		return nil, bad("%d extensible recipes", ne)
 	}
 	nc := ec - bc + 1

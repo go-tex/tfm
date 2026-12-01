@@ -236,6 +236,9 @@ func TestSyntheticDesignAndFixWords(t *testing.T) {
 		s = baseSpec()
 		big[name](&s)
 		g := expectOK(t, name, s.build())
+		if g == nil {
+			continue
+		}
 		if _, err := g.Scale(10 * Unity); err == nil || !strings.Contains(err.Error(), "scale to zero") {
 			t.Errorf("%s = 1.0: %v", name, err)
 		}

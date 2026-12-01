@@ -51,6 +51,9 @@ func (f *Font) Scale(at Sp) (*Sized, error) {
 	scale(s.depth, f.depth)
 	scale(s.italic, f.italic)
 	scale(s.kern, f.kern)
+	if len(s.width) == 0 || len(s.height) == 0 || len(s.depth) == 0 || len(s.italic) == 0 {
+		return nil, bad("font has no dimension tables (not made by Parse)")
+	}
 	if s.width[0] != 0 || s.height[0] != 0 || s.depth[0] != 0 || s.italic[0] != 0 {
 		return nil, bad("width[0], height[0], depth[0] and italic[0] must scale to zero")
 	}
