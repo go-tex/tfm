@@ -1,0 +1,30 @@
+The six .tfm files in this directory are Donald E. Knuth's Computer Modern
+font metrics, copied UNMODIFIED from CTAN, package "cm" (https://ctan.org/pkg/cm),
+directory fonts/cm/tfm/, fetched 2026-12-01 from
+https://mirrors.ctan.org/fonts/cm/tfm/<name>.tfm. Their bytes were compared with
+the files first used in the tests and are identical. The CTAN mirrors answered
+Last-Modified 29 Feb 2000 for five of them; one mirror answered a 2026 date for
+cmsy10 (a mirror re-sync: the bytes are the same).
+
+SHA-256 (one line per file, "<hash>  <name>", checked by TestNoticeHashes):
+
+0890bccea1dd4d27f001ac30e86c63af35bc803e0557c35aafb1903c8d208e92  cmex10.tfm
+e442c5487f84df70218ff37f775c87060856f5b6e04c011b6cadbbadfcf46645  cmmi10.tfm
+87f2d8981927644cbecaf3d639e96e348ea4e7be49d8804468bd8ba9ff3f5244  cmr10.tfm
+0ca13d421ac7133271aed7c935099ecf3d1d08ac9e15f81acb34a16564ab8a46  cmsy10.tfm
+6b7dc18cba9ca8996d7b146f1ed78d9227577b26248083310fec227692198ca5  cmsy5.tfm
+4f59bbf683e947c807158641621982dc83f55fec042fea7963d8ce9f9da98256  cmsy7.tfm
+
+Licence: CTAN files this package under the "Knuth License"
+(https://www.ctan.org/license/knuth, read 2026-12-01), whose text says:
+
+  This software is copyrighted. Unlimited copying and redistribution of this
+  package and/or its individual files are permitted as long as there are no
+  modifications. Modifications, and redistribution of modifications, are also
+  permitted, but only if the resulting package and/or files are renamed.
+
+These files are redistributed without modification, so this directory complies.
+Do not edit them; a changed file would have to be renamed.
+
+tectonic-0.17.0.oracle is not a copy of anything: it is the output of
+tectonic 0.17.0 run on these files (see oracle_test.go).
